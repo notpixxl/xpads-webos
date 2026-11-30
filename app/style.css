@@ -1,0 +1,89 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: #14171c; color: #e8eaed;
+  font-family: "LG Smart UI", "Museo Sans", Arial, sans-serif;
+  font-size: 28px; line-height: 1.35; overflow: hidden;
+}
+.view { padding: 56px 80px; height: 100%; }
+.hidden { display: none; }
+
+header { display: flex; align-items: center; margin-bottom: 36px; }
+h1 { font-size: 52px; font-weight: 600; margin: 0 28px 0 0; }
+h2 { font-size: 34px; font-weight: 600; margin: 0 0 6px; }
+h2.mt { margin-top: 34px; }
+.sub { color: #8b939e; font-size: 24px; min-height: 30px; }
+
+.pill { padding: 6px 22px; border-radius: 40px; font-size: 26px; background: #2a2f37; color: #b9c0ca; }
+.pill.ok { background: #1f5f3a; color: #d9f5e4; }
+.pill.warn { background: #6a4a12; color: #ffe6b3; }
+.pill.busy { background: #1d4a7a; color: #d6e8ff; }
+
+.cols { display: flex; }
+.card { flex: 1; background: #1c2027; border-radius: 14px; padding: 34px 38px; margin-right: 36px; }
+.card:last-child { margin-right: 0; }
+
+.rows { margin: 26px 0 30px; }
+.row { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #2a2f37; }
+.row span { color: #a3abb6; }
+.row b { font-weight: 600; text-align: right; }
+
+.actions { display: flex; flex-wrap: wrap; }
+.actions.center { justify-content: center; margin-top: 30px; }
+.btn {
+  font: inherit; color: #e8eaed; background: #2c323b; border: 3px solid transparent;
+  border-radius: 10px; padding: 16px 28px; margin: 0 18px 18px 0; cursor: pointer;
+}
+.btn.quiet { background: transparent; border-color: #2c323b; color: #a3abb6; }
+.btn:focus, .btn.focus { outline: none; border-color: #6cb2ff; background: #36506e; color: #fff; }
+.btn[disabled] { opacity: .45; }
+
+.help { margin: 14px 0 0; padding-left: 34px; }
+.help li { margin-bottom: 10px; }
+.note { color: #a3abb6; font-size: 24px; }
+.log {
+  font-family: "DejaVu Sans Mono", monospace; font-size: 20px; color: #a3abb6;
+  background: #14171c; border-radius: 8px; padding: 16px 18px; margin: 10px 0 0;
+  height: 250px; overflow: hidden; white-space: pre-wrap;
+}
+
+.bars { display: inline-block; vertical-align: -3px; margin-right: 8px; }
+.bars i { display: inline-block; width: 12px; height: 26px; margin-right: 4px; border-radius: 3px; background: #333a44; }
+.bars i.on { background: #58c98a; }
+.bars.low i.on { background: #e8a23a; }
+
+.devlist { margin-top: 20px; }
+.devlist .btn { display: block; width: 900px; text-align: left; }
+.devlist small { color: #a3abb6; margin-left: 18px; font-size: 22px; }
+
+/* ---- test des boutons ---- */
+.pad { display: flex; justify-content: center; margin-top: 10px; }
+.side { width: 420px; display: flex; flex-direction: column; align-items: center; }
+.mid { width: 460px; display: flex; flex-direction: column; align-items: center; padding-top: 110px; }
+.key {
+  min-width: 78px; padding: 10px 18px; margin: 8px; text-align: center; border-radius: 10px;
+  background: #242a32; color: #a3abb6; border: 3px solid #333a44; font-size: 26px;
+}
+.key.wide { width: 240px; }
+.key.round { border-radius: 50%; width: 82px; height: 82px; padding: 0; line-height: 76px; min-width: 0; }
+.key.on { background: #58c98a; border-color: #58c98a; color: #0d1a12; font-weight: 700; }
+.dmid { display: flex; align-items: center; }
+.dpad .dmid .key:first-child, .abxy .dmid .key:first-child { margin-right: 90px; }
+.dpad, .abxy { display: flex; flex-direction: column; align-items: center; margin: 10px 0; }
+
+.trig { width: 240px; margin-bottom: 4px; }
+.trig label { font-size: 22px; color: #a3abb6; }
+.bar { height: 22px; background: #242a32; border-radius: 6px; overflow: hidden; border: 2px solid #333a44; }
+.bar i { display: block; height: 100%; width: 0; background: #58c98a; }
+
+.stick {
+  position: relative; width: 170px; height: 170px; margin: 12px 0 4px;
+  border-radius: 50%; background: #1c2027; border: 3px solid #333a44;
+}
+.dot {
+  position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+  left: 50%; top: 50%; border-radius: 50%; background: #6cb2ff;
+}
+.others { margin-top: 26px; text-align: center; min-height: 60px; }
+.others .key { display: inline-block; min-width: 0; font-size: 20px; padding: 6px 12px; margin: 4px; }
+.raw { font-family: "DejaVu Sans Mono", monospace; font-size: 20px; color: #6f7783; margin-top: 16px; text-align: center; white-space: pre; }

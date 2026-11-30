@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>xPads</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="main" class="view">
+  <header>
+    <h1>xPads</h1>
+    <span id="pill" class="pill">…</span>
+  </header>
+
+  <div class="cols">
+    <section class="card">
+      <h2 id="padName">Aucune manette choisie</h2>
+      <div class="sub" id="padAddr"></div>
+
+      <div class="rows">
+        <div class="row"><span>État</span><b id="state">…</b></div>
+        <div class="row"><span>Batterie</span>
+          <b><span id="batBars" class="bars"><i></i><i></i><i></i><i></i></span> <span id="batText">…</span></b>
+        </div>
+        <div class="row"><span>Connexion automatique</span><b id="autoState">…</b></div>
+        <div class="row"><span>Navigation à la manette</span><b id="navState">…</b></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="btnPair">Appairer et connecter</button>
+        <button class="btn" id="btnTest">Tester les boutons</button>
+        <button class="btn" id="btnAuto">…</button>
+        <button class="btn" id="btnNav">…</button>
+        <button class="btn" id="btnChoose">Choisir une autre manette</button>
+        <button class="btn quiet" id="btnBt">Redémarrer le Bluetooth</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Mode d'emploi</h2>
+      <ol class="help">
+        <li>Après avoir allumé la télé, ouvrez Moonlight.</li>
+        <li>Maintenez le bouton d'appairage de la manette jusqu'à ce que le logo clignote vite.</li>
+        <li>La manette est appairée et connectée automatiquement ; le logo devient fixe.</li>
+      </ol>
+      <p class="note">Tant que la télé reste allumée, la manette se reconnecte seule avec le bouton Xbox.
+      Le bouton « Appairer et connecter » fait la même chose à la demande, sans ouvrir Moonlight.</p>
+
+      <h2 class="mt">Journal</h2>
+      <pre id="log" class="log"></pre>
+    </section>
+  </div>
+</div>
+
+<div id="choose" class="view hidden">
+  <header><h1>Choisir la manette</h1><span id="choosePill" class="pill">…</span></header>
+  <p class="note">Mettez la manette en mode appairage (logo qui clignote vite), puis lancez la recherche.</p>
+  <div class="actions">
+    <button class="btn" id="btnScan">Rechercher</button>
+    <button class="btn quiet" id="btnChooseBack">Retour</button>
+  </div>
+  <div id="devList" class="devlist"></div>
+</div>
+
+<div id="test" class="view hidden">
+  <header><h1>Test des boutons</h1><span id="testPill" class="pill">…</span></header>
+
+  <div class="pad">
+    <div class="side">
+      <div class="trig"><label>LT</label><div class="bar"><i id="lt"></i></div></div>
+      <div class="key wide" data-bit="6">LB</div>
+      <div class="stick"><div class="dot" id="ls"></div></div>
+      <div class="key" data-bit="13">Clic stick G</div>
+      <div class="dpad">
+        <div class="key" id="dU">▲</div>
+        <div class="dmid"><div class="key" id="dL">◀</div><div class="key" id="dR">▶</div></div>
+        <div class="key" id="dD">▼</div>
+      </div>
+    </div>
+
+    <div class="mid">
+      <div class="key" id="kBack">Vue</div>
+      <div class="key" id="kHome">Xbox</div>
+      <div class="key" data-bit="11">Menu</div>
+      <div class="others" id="others"></div>
+      <div class="raw" id="axes"></div>
+    </div>
+
+    <div class="side">
+      <div class="trig"><label>RT</label><div class="bar"><i id="rt"></i></div></div>
+      <div class="key wide" data-bit="7">RB</div>
+      <div class="abxy">
+        <div class="key round" data-bit="4">Y</div>
+        <div class="dmid"><div class="key round" data-bit="3">X</div><div class="key round" data-bit="1">B</div></div>
+        <div class="key round" data-bit="0">A</div>
+      </div>
+      <div class="stick"><div class="dot" id="rs"></div></div>
+      <div class="key" data-bit="14">Clic stick D</div>
+    </div>
+  </div>
+
+  <div class="actions center">
+    <button class="btn" id="btnTestBack">Retour</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

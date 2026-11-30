@@ -1,0 +1,14 @@
+{
+  "paging": { "page": 1, "count": 1, "maxPage": 1, "itemsTotal": 1 },
+  "packages": [
+    {
+      "id": "org.homebrew.xpad",
+      "title": "xPads",
+      "iconUri": "https://raw.githubusercontent.com/notpixxl/xpads-webos/main/app/largeIcon.png",
+      "manifestUrl": "https://raw.githubusercontent.com/notpixxl/xpads-webos/main/repo/org.homebrew.xpad.manifest.json",
+      "category": "utility",
+      "shortDescription": "Pair and auto-connect an Xbox Bluetooth controller (battery, button test, TV navigation). Root required. French UI.",
+      "fullDescriptionUrl": "https://raw.githubusercontent.com/notpixxl/xpads-webos/main/repo/description.html"
+    }
+  ]
+}
