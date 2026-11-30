@@ -22,6 +22,9 @@ jouer avec [Moonlight](https://github.com/mariotaku/moonlight-tv) ou toute autre
 
 Testé sur une seule configuration : **LG OLED C9 (2019), webOS 4.10.2**, manette modèle 1708.
 
+Interface en **français et en anglais** : elle suit la langue de la télé, et le bouton en haut à droite
+permet de changer.
+
 ## Installation
 
 Dans le Homebrew Channel : **Settings → Add repository**, puis saisir

@@ -28,7 +28,8 @@ that does the pairing work for you.
 Tested on one setup only: **LG OLED C9 (2019), webOS 4.10.2**, Xbox controller model 1708
 (USB id `045e:02fd`). Other TVs and controllers may or may not work; reports are welcome.
 
-The interface is currently in **French only**.
+The interface is available in **English and French**. It follows the TV language and can be switched
+with the button at the top right.
 
 ## Install
 
@@ -50,10 +51,10 @@ Download the `.ipk` from the [`repo/`](repo) folder and install it with
 
 ## Usage
 
-1. Open xPads, choose **« Choisir une autre manette »**, put the controller in pairing mode
+1. Open xPads, choose **Choose another controller**, put the controller in pairing mode
    (hold the pairing button until the Xbox logo blinks fast) and pick it in the list.
-2. Press **« Appairer et connecter »**. The logo becomes steady once connected.
-3. Enable **« Connexion automatique »** to install the background service.
+2. Press **Pair and connect**. The logo becomes steady once connected.
+3. Press **Enable auto-connect** to install the background service.
 
 Afterwards:
 
@@ -84,7 +85,7 @@ xPads runs its scripts as root through the Homebrew Channel `exec` service. It:
 - reads the controller's raw HID reports and, when navigation is enabled, injects key presses
   into the remote control's input device.
 
-To remove it cleanly, choose **« Désactiver la connexion automatique »** before uninstalling the app.
+To remove it cleanly, choose **Disable auto-connect** before uninstalling the app.
 
 ## Configuration
 

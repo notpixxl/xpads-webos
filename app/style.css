@@ -37,6 +37,7 @@ h2.mt { margin-top: 34px; }
 .btn.quiet { background: transparent; border-color: #2c323b; color: #a3abb6; }
 .btn:focus, .btn.focus { outline: none; border-color: #6cb2ff; background: #36506e; color: #fff; }
 .btn[disabled] { opacity: .45; }
+.btn.lang { margin: 0 0 0 auto; padding: 6px 20px; }
 
 .help { margin: 14px 0 0; padding-left: 34px; }
 .help li { margin-bottom: 10px; }

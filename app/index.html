@@ -11,67 +11,68 @@
   <header>
     <h1>xPads</h1>
     <span id="pill" class="pill">…</span>
+    <button class="btn quiet lang" id="btnLang">English</button>
   </header>
 
   <div class="cols">
     <section class="card">
-      <h2 id="padName">Aucune manette choisie</h2>
+      <h2 id="padName" data-i18n="noPad">Aucune manette choisie</h2>
       <div class="sub" id="padAddr"></div>
 
       <div class="rows">
-        <div class="row"><span>État</span><b id="state">…</b></div>
-        <div class="row"><span>Batterie</span>
+        <div class="row"><span data-i18n="rowState">État</span><b id="state">…</b></div>
+        <div class="row"><span data-i18n="rowBattery">Batterie</span>
           <b><span id="batBars" class="bars"><i></i><i></i><i></i><i></i></span> <span id="batText">…</span></b>
         </div>
-        <div class="row"><span>Connexion automatique</span><b id="autoState">…</b></div>
-        <div class="row"><span>Navigation à la manette</span><b id="navState">…</b></div>
+        <div class="row"><span data-i18n="rowAuto">Connexion automatique</span><b id="autoState">…</b></div>
+        <div class="row"><span data-i18n="rowNav">Navigation à la manette</span><b id="navState">…</b></div>
       </div>
 
       <div class="actions">
-        <button class="btn" id="btnPair">Appairer et connecter</button>
-        <button class="btn" id="btnTest">Tester les boutons</button>
+        <button class="btn" id="btnPair" data-i18n="btnPair">Appairer et connecter</button>
+        <button class="btn" id="btnTest" data-i18n="btnTest">Tester les boutons</button>
         <button class="btn" id="btnAuto">…</button>
         <button class="btn" id="btnNav">…</button>
-        <button class="btn" id="btnChoose">Choisir une autre manette</button>
-        <button class="btn quiet" id="btnBt">Redémarrer le Bluetooth</button>
+        <button class="btn" id="btnChoose" data-i18n="btnChoose">Choisir une autre manette</button>
+        <button class="btn quiet" id="btnBt" data-i18n="btnBt">Redémarrer le Bluetooth</button>
       </div>
     </section>
 
     <section class="card">
-      <h2>Mode d'emploi</h2>
+      <h2 data-i18n="helpTitle">Mode d'emploi</h2>
       <ol class="help">
-        <li>Après avoir allumé la télé, ouvrez Moonlight.</li>
-        <li>Maintenez le bouton d'appairage de la manette jusqu'à ce que le logo clignote vite.</li>
-        <li>La manette est appairée et connectée automatiquement ; le logo devient fixe.</li>
+        <li data-i18n="help1">Après avoir allumé la télé, ouvrez Moonlight.</li>
+        <li data-i18n="help2">Maintenez le bouton d'appairage de la manette jusqu'à ce que le logo clignote vite.</li>
+        <li data-i18n="help3">La manette est appairée et connectée automatiquement ; le logo devient fixe.</li>
       </ol>
-      <p class="note">Tant que la télé reste allumée, la manette se reconnecte seule avec le bouton Xbox.
+      <p class="note" data-i18n="helpNote">Tant que la télé reste allumée, la manette se reconnecte seule avec le bouton Xbox.
       Le bouton « Appairer et connecter » fait la même chose à la demande, sans ouvrir Moonlight.</p>
 
-      <h2 class="mt">Journal</h2>
+      <h2 class="mt" data-i18n="logTitle">Journal</h2>
       <pre id="log" class="log"></pre>
     </section>
   </div>
 </div>
 
 <div id="choose" class="view hidden">
-  <header><h1>Choisir la manette</h1><span id="choosePill" class="pill">…</span></header>
-  <p class="note">Mettez la manette en mode appairage (logo qui clignote vite), puis lancez la recherche.</p>
+  <header><h1 data-i18n="chooseTitle">Choisir la manette</h1><span id="choosePill" class="pill">…</span></header>
+  <p class="note" data-i18n="chooseNote">Mettez la manette en mode appairage (logo qui clignote vite), puis lancez la recherche.</p>
   <div class="actions">
-    <button class="btn" id="btnScan">Rechercher</button>
-    <button class="btn quiet" id="btnChooseBack">Retour</button>
+    <button class="btn" id="btnScan" data-i18n="btnScan">Rechercher</button>
+    <button class="btn quiet" id="btnChooseBack" data-i18n="back">Retour</button>
   </div>
   <div id="devList" class="devlist"></div>
 </div>
 
 <div id="test" class="view hidden">
-  <header><h1>Test des boutons</h1><span id="testPill" class="pill">…</span></header>
+  <header><h1 data-i18n="testTitle">Test des boutons</h1><span id="testPill" class="pill">…</span></header>
 
   <div class="pad">
     <div class="side">
       <div class="trig"><label>LT</label><div class="bar"><i id="lt"></i></div></div>
       <div class="key wide" data-bit="6">LB</div>
       <div class="stick"><div class="dot" id="ls"></div></div>
-      <div class="key" data-bit="13">Clic stick G</div>
+      <div class="key" data-bit="13" data-i18n="clickL">Clic stick G</div>
       <div class="dpad">
         <div class="key" id="dU">▲</div>
         <div class="dmid"><div class="key" id="dL">◀</div><div class="key" id="dR">▶</div></div>
@@ -80,7 +81,7 @@
     </div>
 
     <div class="mid">
-      <div class="key" id="kBack">Vue</div>
+      <div class="key" id="kBack" data-i18n="view">Vue</div>
       <div class="key" id="kHome">Xbox</div>
       <div class="key" data-bit="11">Menu</div>
       <div class="others" id="others"></div>
@@ -96,12 +97,12 @@
         <div class="key round" data-bit="0">A</div>
       </div>
       <div class="stick"><div class="dot" id="rs"></div></div>
-      <div class="key" data-bit="14">Clic stick D</div>
+      <div class="key" data-bit="14" data-i18n="clickR">Clic stick D</div>
     </div>
   </div>
 
   <div class="actions center">
-    <button class="btn" id="btnTestBack">Retour</button>
+    <button class="btn" id="btnTestBack" data-i18n="back">Retour</button>
   </div>
 </div>
 
