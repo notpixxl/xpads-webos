@@ -6,6 +6,7 @@
 #   scan     : cherche les appareils Bluetooth a portee, imprime la liste en JSON
 #   watch    : processus permanent ; note la batterie annoncee par la manette et
 #              traduit croix / stick / A / B / Xbox en touches de telecommande
+#   rumble K : fait vibrer la manette 0,8 s (K = strong, weak ou triggers)
 #   monitor  : imprime l'etat des boutons/sticks en JSON, une ligne par changement
 #
 # Les rapports HID sont decodes pour la manette Xbox en Bluetooth classique
@@ -421,7 +422,35 @@ def cmd_monitor():
     emit({'end': 1})
 
 
+def cmd_rumble():
+    """Envoie une vibration courte, pour le test dans l'app.
+
+    Rapport de sortie 3 de la manette (d'apres les pilotes Linux hid-microsoft et
+    xpadneo) : moteurs actifs (bit 0 leger, bit 1 fort, bit 2 gachette droite,
+    bit 3 gachette gauche), intensites de 0 a 100 dans l'ordre gachette gauche,
+    gachette droite, fort, leger, puis duree et delai en centiemes de seconde et
+    nombre de repetitions. Une seule commande est envoyee : la manette s'arrete
+    d'elle-meme a la fin de la duree.
+    """
+    kind = sys.argv[2] if len(sys.argv) > 2 else 'strong'
+    lt, rt, strong, weak = {'weak': (0, 0, 0, 60), 'triggers': (50, 50, 0, 0)}.get(kind, (0, 0, 60, 0))
+    mask = (1 if weak else 0) | (2 if strong else 0) | (4 if rt else 0) | (8 if lt else 0)
+    path = find_hidraw(address())
+    if not path:
+        print(json.dumps({'ok': False, 'error': 'manette non connectee'}))
+        return
+    try:
+        fd = os.open(path, os.O_WRONLY)
+        try:
+            os.write(fd, struct.pack('9B', 3, mask, lt, rt, strong, weak, 80, 0, 0))
+        finally:
+            os.close(fd)
+        print(json.dumps({'ok': True}))
+    except (OSError, IOError) as e:
+        print(json.dumps({'ok': False, 'error': str(e)}))
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'status'
     {'status': cmd_status, 'scan': cmd_scan, 'watch': cmd_watch,
-     'monitor': cmd_monitor}.get(cmd, cmd_status)()
+     'monitor': cmd_monitor, 'rumble': cmd_rumble}.get(cmd, cmd_status)()

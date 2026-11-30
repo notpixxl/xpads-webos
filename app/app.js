@@ -27,7 +27,8 @@
       logTitle: 'Journal', chooseTitle: 'Choisir la manette',
       chooseNote: 'Mettez la manette en mode appairage (logo qui clignote vite), puis lancez la recherche.',
       btnScan: 'Rechercher', back: 'Retour', testTitle: 'Test des boutons',
-      clickL: 'Clic stick G', clickR: 'Clic stick D', view: 'Vue', otherLang: 'English',
+      rumbleStrong: 'Vibration forte', rumbleWeak: 'Vibration légère', rumbleTrig: 'Vibration des gâchettes',
+      rumbleFail: 'Vibration impossible : ', clickL: 'Clic stick G', clickR: 'Clic stick D', view: 'Vue', otherLang: 'English',
       unreadable: 'réponse illisible', levels: ['faible', 'moyenne', 'bonne', 'pleine'],
       modes: ['alimentation USB', 'piles', 'batterie rechargeable', ''],
       justNow: "à l'instant", minAgo: 'il y a {n} min', hoursAgo: 'il y a {n} h',
@@ -59,7 +60,8 @@
       logTitle: 'Log', chooseTitle: 'Choose the controller',
       chooseNote: 'Put the controller in pairing mode (logo blinking fast), then start the search.',
       btnScan: 'Search', back: 'Back', testTitle: 'Button test',
-      clickL: 'L stick click', clickR: 'R stick click', view: 'View', otherLang: 'Français',
+      rumbleStrong: 'Strong rumble', rumbleWeak: 'Light rumble', rumbleTrig: 'Trigger rumble',
+      rumbleFail: 'Rumble failed: ', clickL: 'L stick click', clickR: 'R stick click', view: 'View', otherLang: 'Français',
       unreadable: 'unreadable reply', levels: ['low', 'medium', 'good', 'full'],
       modes: ['USB power', 'batteries', 'rechargeable battery', ''],
       justNow: 'just now', minAgo: '{n} min ago', hoursAgo: '{n} h ago',
@@ -102,6 +104,7 @@
     ['manette connectee', 'controller connected'],
     ['desappairage', 'unpairing'],
     ['CONNECTEE', 'CONNECTED'],
+    ['manette non connectee', 'controller not connected'],
     ['adresse invalide', 'invalid address'],
     ['commande inconnue', 'unknown command']
   ];
@@ -322,6 +325,15 @@
     });
   }
 
+  // Envoie une courte vibration (0,8 s) ; kind = strong | weak | triggers.
+  function rumble(kind) {
+    ctl('rumble ' + kind, function (out, r) {
+      if (view === 'test' && (!out || out.ok === false)) {
+        setPill($('testPill'), t('rumbleFail') + trLog((out && out.error) || r.errorText || r.stderrString || t('failed')), 'warn');
+      }
+    });
+  }
+
   function stopMonitor(quiet) {
     if (monitor) { try { monitor.cancel(); } catch (e) {} monitor = null; }
     if (!quiet) { ctl('stop-monitor', function () {}); }
@@ -337,6 +349,9 @@
   $('btnBt').onclick = function () { action(t('restartingBt'), 'restart-bt'); };
   $('btnChoose').onclick = function () { show('choose'); setPill($('choosePill'), t('ready'), ''); };
   $('btnChooseBack').onclick = function () { show('main'); };
+  $('btnRumbleStrong').onclick = function () { rumble('strong'); };
+  $('btnRumbleWeak').onclick = function () { rumble('weak'); };
+  $('btnRumbleTrig').onclick = function () { rumble('triggers'); };
   $('btnLang').onclick = function () {
     lang = lang === 'fr' ? 'en' : 'fr';
     try { window.localStorage.setItem('xpadLang', lang); } catch (e) {}

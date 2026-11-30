@@ -16,7 +16,8 @@ that does the pairing work for you.
   pairs it again when you put it in pairing mode, and repairs the TV's Bluetooth service when it
   gets stuck.
 - **Battery level** of the controller.
-- **Button test**: live view of buttons, sticks and triggers.
+- **Button test**: live view of buttons, sticks and triggers, plus a rumble test (strong motor, light
+  motor, triggers).
 - **TV navigation with the controller** (optional): D-pad / left stick = arrows, A = OK, B = Back,
   Xbox button = Home. It is switched off while a game app is in the foreground.
 

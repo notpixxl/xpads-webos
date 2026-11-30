@@ -67,6 +67,9 @@ restart-bt)
     restart_bt
     echo '{"ok":true}'
     ;;
+rumble)
+    python "$DIR/xpad-helper.py" rumble "$2"
+    ;;
 stop-monitor)
     pkill -f "xpad-helper.py monitor" 2>/dev/null
     echo '{"ok":true}'

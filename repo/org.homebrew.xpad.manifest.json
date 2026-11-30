@@ -1,14 +1,14 @@
 {
   "id": "org.homebrew.xpad",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "type": "web",
   "title": "xPads",
   "appDescription": "Pair and auto-connect an Xbox Bluetooth controller on rooted LG webOS TVs (battery level, button test, TV navigation with the controller).",
   "iconUri": "https://raw.githubusercontent.com/notpixxl/xpads-webos/main/app/largeIcon.png",
   "sourceUrl": "https://github.com/notpixxl/xpads-webos",
   "rootRequired": true,
-  "ipkUrl": "https://raw.githubusercontent.com/notpixxl/xpads-webos/main/repo/org.homebrew.xpad_1.1.2_all.ipk",
+  "ipkUrl": "https://raw.githubusercontent.com/notpixxl/xpads-webos/main/repo/org.homebrew.xpad_1.2.0_all.ipk",
   "ipkHash": {
-    "sha256": "60bf16077af4b54d53a863a0a67de3a5a4238777ecda9c950e6dee73a0824efa"
+    "sha256": "f4458d40369961cd49ecc096a35bf03cdc836d9740cdfc0ae3e4c7507b850efb"
   }
 }

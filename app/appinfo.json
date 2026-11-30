@@ -1,6 +1,6 @@
 {
   "id": "org.homebrew.xpad",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "vendor": "Homebrew",
   "type": "web",
   "main": "index.html",

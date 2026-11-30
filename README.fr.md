@@ -11,7 +11,8 @@ jouer avec [Moonlight](https://github.com/mariotaku/moonlight-tv) ou toute autre
 - **Connexion automatique** : un service lancé au démarrage reconnecte la manette, la réappaire
   quand elle est mise en mode appairage, et débloque le Bluetooth de la télé s'il reste coincé.
 - **Niveau de batterie** de la manette.
-- **Test des boutons**, sticks et gâchettes en direct.
+- **Test des boutons**, sticks et gâchettes en direct, et test des vibrations (moteur fort, moteur
+  léger, gâchettes).
 - **Navigation dans la télé à la manette** (optionnelle) : croix / stick gauche = flèches, A = OK,
   B = Retour, bouton Xbox = Accueil. Elle est coupée quand un jeu est au premier plan.
 
